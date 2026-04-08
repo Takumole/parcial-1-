@@ -12,6 +12,21 @@
 #include<iostream>
 #include<conio.h>
 using namespace std;
+void revelarMensaje(char* ptrMensaje, int* ptrDecodificador, int tamano) {
+    
+    cout << "El mensaje oculto es: ";
+    
+    for (int i = 0; i < tamano; i++) {
+
+        ptrMensaje += *ptrDecodificador; 
+        
+        cout << *ptrMensaje;
+        
+        ptrDecodificador++;
+    }
+    
+    cout << endl;
+}
 
 int main() {
 
@@ -20,7 +35,15 @@ int main() {
         'B','C','D','F','G','H','J','K','L','M','N','P','Q','R','S','T','V','W','X','Y','Z',
         'b','c','d','f','g','h','j','k','l','m','n','p','q','r','s','t','v','w','x','y','z'
     };
+    
     int decodificador[] = { 2,17,-19,2,48,-44,35,-34,35,-42,2,44,1,-41,-6,2,4,40,5};
-    //Seguir desde aqui el codigo a implementar
-	return 0;
+    
+    int tamanoDecodificador = sizeof(decodificador) / sizeof(decodificador[0]);
+
+    revelarMensaje(mensajeCifrado, decodificador, tamanoDecodificador);
+
+    cout << "\nPresiona cualquier tecla para salir...";
+    _getch(); 
+    
+    return 0;
 }

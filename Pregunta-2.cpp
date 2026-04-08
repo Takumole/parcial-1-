@@ -28,13 +28,28 @@ char codificacionDecodificacion[] = {
 
 // Función para cifrar un mensaje utilizando el cifrado César
 void cifrarMensaje(char* m, int desplazamiento,char* code) {
-
+for(int i = 0; m[i]!= 0; i++){
+    for(int j = 0; code[j]!=0; j++){
+        if( m[i]==code[j]){
+            m[i]=code[j+desplazamiento%52];
+            break;
+        }
+    }
+}
+cout << "el mensaje cifrado es: " << m << endl;
 }
 
 // Función para descifrar un mensaje utilizando el cifrado César
 void descifrarMensaje(char* m, int desplazamiento, char* code) {
-
-
+for(int i = 0; m[i]!= 0; i++){
+    for(int j = 0; code[j]!=0; j++){
+        if( m[i]==code[j]){
+            m[i]=code[j-desplazamiento%52];
+            break;
+        }
+    }
+}
+cout << "el mensaje descifrado es: " << m << endl;
 }
 
 int main() {
